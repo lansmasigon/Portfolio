@@ -1,11 +1,37 @@
+import { useState } from 'react';
 import dp from '../assets/profile.jpg';
+
+const ImageWithSkeleton = ({ src, alt, ...props }) => {
+  const [loaded, setLoaded] = useState(false);
+
+  return (
+    <div style={{ position: 'relative', width: '100%', height: '100%', borderRadius: 'inherit', ...props.style }}>
+      {!loaded && (
+        <div className="skeleton" style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', borderRadius: 'inherit' }}></div>
+      )}
+      <img
+        src={src}
+        alt={alt}
+        onLoad={() => setLoaded(true)}
+        style={{
+          width: '100%',
+          height: '100%',
+          objectFit: 'cover',
+          borderRadius: 'inherit',
+          opacity: loaded ? 1 : 0,
+          transition: 'opacity 0.3s',
+        }}
+      />
+    </div>
+  );
+};
 
 export default function Hero() {
   return (
     <section id="profile" className="hero">
       <div className="hero-top reveal" style={{ alignItems: 'center' }}>
         <div className="avatar">
-          <img src={dp} alt="Lance Gabriel Masigon" />
+          <ImageWithSkeleton src={dp} alt="Lance Gabriel Masigon" />
         </div>
         <div>
           <h1 className="hero-title">Lance Gabriel Masigon</h1>

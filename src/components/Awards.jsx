@@ -9,9 +9,45 @@ import depdevImg from '../assets/Depdev.jpg';
 import mysteryImg from '../assets/mystery.png';
 import aifest2026Img from '../assets/aifest2026.jpg';
 
+const ImageWithSkeleton = ({ src, alt, ...props }) => {
+  const [loaded, setLoaded] = useState(false);
+
+  return (
+    <div style={{ position: 'relative', width: '100%', height: '100%', ...props.style }}>
+      {!loaded && (
+        <div className="skeleton" style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}></div>
+      )}
+      <img
+        src={src}
+        alt={alt}
+        onLoad={() => setLoaded(true)}
+        style={{
+          width: '100%',
+          height: '100%',
+          objectFit: 'contain',
+          opacity: loaded ? 1 : 0,
+          transition: 'opacity 0.3s',
+        }}
+      />
+    </div>
+  );
+};
+
 export default function Awards() {
   const [showAll, setShowAll] = useState(false);
   const [selectedAward, setSelectedAward] = useState(null);
+
+  // Lock body scroll when modal is active
+  useEffect(() => {
+    if (selectedAward) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [selectedAward]);
 
   const achievements = [
     { title: 'Champion', organization: 'DOST: National AI Fest 2026 – AI Hackathon Open Category', year: 'AUG 2026', location: 'Philippines', details: 'Won the championship title in the Open Category at the DOST National AI Fest 2026 AI Hackathon by preseting and developing an PhantomWake: a maritime intelligence system that uses AI to predict search corridors for dark vessels and enhance maritime monitoring.', image: aifest2026Img },
@@ -76,7 +112,9 @@ export default function Awards() {
             <button className="modal-close" onClick={() => setSelectedAward(null)}>
               ✕
             </button>
-            <div className="modal-image" style={{ backgroundImage: `url(${selectedAward.image})` }}></div>
+            <div className="modal-image" style={{ position: 'relative', overflow: 'hidden' }}>
+              <ImageWithSkeleton src={selectedAward.image} alt={selectedAward.title} />
+            </div>
             <h3 style={{ margin: '0 0 5px 0', color: 'var(--ink)' }}>{selectedAward.title}</h3>
             <div style={{ color: 'var(--accent-ink)', fontSize: '0.9rem', marginBottom: '15px', fontWeight: 500 }}>
               {selectedAward.organization}

@@ -8,9 +8,45 @@ import logsyncImg from '../assets/logsync.png';
 import mysteryImg from '../assets/mystery.png';
 import ghostImg from '../assets/ghost.png';
 
+const ImageWithSkeleton = ({ src, alt, ...props }) => {
+  const [loaded, setLoaded] = useState(false);
+
+  return (
+    <div style={{ position: 'relative', width: '100%', height: '100%', ...props.style }}>
+      {!loaded && (
+        <div className="skeleton" style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}></div>
+      )}
+      <img
+        src={src}
+        alt={alt}
+        onLoad={() => setLoaded(true)}
+        style={{
+          width: '100%',
+          height: '100%',
+          objectFit: 'contain',
+          opacity: loaded ? 1 : 0,
+          transition: 'opacity 0.3s',
+        }}
+      />
+    </div>
+  );
+};
+
 export default function Projects() {
   const [showAll, setShowAll] = useState(false);
   const [selectedProject, setSelectedProject] = useState(null);
+
+  // Lock body scroll when modal is active
+  useEffect(() => {
+    if (selectedProject) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [selectedProject]);
 
   const projects = [
     {
@@ -123,15 +159,14 @@ export default function Projects() {
           >
             <div style={{ 
               width: '100%', 
-              height: '140px', 
-              backgroundImage: `url(${p.image})`,
-              backgroundSize: 'contain',
-              backgroundRepeat: 'no-repeat',
-              backgroundPosition: 'center',
+              height: '140px',
               borderBottom: '1px solid var(--line)',
               marginBottom: '16px',
-              backgroundColor: 'transparent'
-            }}></div>
+              backgroundColor: 'transparent',
+              overflow: 'hidden'
+            }}>
+              <ImageWithSkeleton src={p.image} alt={p.title} />
+            </div>
             <div style={{ padding: '0 16px 16px 16px', display: 'flex', flexDirection: 'column', height: 'calc(100% - 156px)' }}>
               <h3 style={{ margin: '0 0 8px 0' }}>{p.title}</h3>
               {p.award && (
@@ -164,7 +199,9 @@ export default function Projects() {
             <button className="modal-close" onClick={() => setSelectedProject(null)}>
               ✕
             </button>
-            <div className="modal-image" style={{ backgroundImage: `url(${selectedProject.image})` }}></div>
+            <div className="modal-image" style={{ position: 'relative', overflow: 'hidden' }}>
+              <ImageWithSkeleton src={selectedProject.image} alt={selectedProject.title} />
+            </div>
             <h2 style={{ margin: '0 0 8px 0', color: 'var(--ink)' }}>{selectedProject.title}</h2>
             {selectedProject.award && (
               <div style={{ display: 'inline-block', padding: '4px 10px', background: 'rgba(234,179,8,.1)', color: '#ca8a04', borderRadius: '20px', fontSize: '0.85rem', fontWeight: 'bold', marginBottom: '12px' }}>
