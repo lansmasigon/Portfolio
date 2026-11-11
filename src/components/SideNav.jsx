@@ -2,6 +2,7 @@ export default function SideNav() {
   return (
     <nav className="side-nav" id="sideNav">
       <button data-target="profile"><span className="tip">Profile</span></button>
+      <button data-target="building"><span className="tip">Currently Building</span></button>
       <button data-target="about"><span className="tip">About</span></button>
       <button data-target="experience"><span className="tip">Experience</span></button>
       <button data-target="tech-stack"><span className="tip">Tech Stack</span></button>

@@ -2,6 +2,7 @@ import './index.css';
 import { useEffect } from 'react';
 import SideNav from './components/SideNav';
 import Hero from './components/Hero';
+import CurrentlyBuilding from './components/CurrentlyBuilding';
 import About from './components/About';
 import Experience from './components/Experience';
 import Projects from './components/Projects';
@@ -53,6 +54,7 @@ function App() {
       <SideNav />
       <main className="wrap">
         <Hero />
+        <CurrentlyBuilding />
         <About />
         <Experience />
         <TechStack />
