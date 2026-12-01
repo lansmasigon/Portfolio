@@ -56,9 +56,6 @@ export default function CurrentlyBuilding() {
         </div>
 
         <div className="reveal building-info">
-          <div className="status mono" style={{ marginBottom: '10px' }}>
-            <span className="dot" /> In Progress
-          </div>
           <h3 style={{ fontSize: '1.5rem', marginBottom: '6px' }}>Juanito&apos;s Resort</h3>
           <div style={{ fontSize: '0.85rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--accent-ink)', marginBottom: '14px' }}>
             Hotel, Resort &amp; Catering — Tangalan, Aklan
