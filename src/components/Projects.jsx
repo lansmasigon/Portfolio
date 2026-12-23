@@ -17,7 +17,6 @@ import diasight1Img from '../assets/diasight-1.jpg';
 import diasightImg from '../assets/diasight.png';
 import hospitalImg from '../assets/hospital.png';
 import attritionriskImg from '../assets/attritionrisk.png';
-import aetherImg from '../assets/aether.png';
 import logsyncImg from '../assets/logsync.png';
 import mysteryImg from '../assets/mystery.png';
 import ghostImg from '../assets/ghost.png';
@@ -145,28 +144,12 @@ export default function Projects() {
       image: attritionriskImg
     },
     {
-      title: 'Aether',
-      subtitle: 'A single-player browser RPG.',
-      description: 'Aether is a single-player browser RPG, featuring town-based exploration, crafting, quests, and progression.',
-      technologies: ['Phaser 3', 'Javascript'],
-      link: '#',
-      image: aetherImg
-    },
-    {
       title: 'LogSync',
       subtitle: 'Creates internship journals by mapping GitHub activity',
       description: 'LogSync AI transforms your GitHub commits into professional daily work journals. Map your coding activity to a standard 9-to-5 schedule with AI-powered descriptions.',
       technologies: ['TypeScript', 'Tailwind', 'Convex'],
       link: 'https://log-sync.vercel.app/',
       image: logsyncImg
-    },
-    {
-      title: 'WVSU LF',
-      subtitle: 'Replaces the messy "Freedom Walls"',
-      description: 'WVSULF is a peer-to-peer lost and found for West Visayas State University. It replaces the messy "Freedom Walls" with a structured, gamified system that uses Tailwind for a modern, mobile-first interface.',
-      technologies: ['TypeScript', 'Convex', 'Tailwind'],
-      link: '#',
-      image: mysteryImg
     },
     {
       title: 'Budget Buddy',
@@ -302,16 +285,34 @@ export default function Projects() {
                       </div>
                     </div>
                     {selectedProject.laptopScreens.length > 1 && (
-                      <div className="laptop-dots">
-                        {selectedProject.laptopScreens.map((_, idx) => (
-                          <button
-                            key={idx}
-                            type="button"
-                            aria-label={`View laptop screenshot ${idx + 1}`}
-                            className={`laptop-dot ${idx === activeLaptopSlide ? 'active' : ''}`}
-                            onClick={() => setActiveLaptopSlide(idx)}
-                          />
-                        ))}
+                      <div className="mockup-nav">
+                        <button
+                          type="button"
+                          className="mockup-arrow"
+                          aria-label="Previous laptop screenshot"
+                          onClick={() => setActiveLaptopSlide((prev) => (prev - 1 + selectedProject.laptopScreens.length) % selectedProject.laptopScreens.length)}
+                        >
+                          ‹
+                        </button>
+                        <div className="laptop-dots">
+                          {selectedProject.laptopScreens.map((_, idx) => (
+                            <button
+                              key={idx}
+                              type="button"
+                              aria-label={`View laptop screenshot ${idx + 1}`}
+                              className={`laptop-dot ${idx === activeLaptopSlide ? 'active' : ''}`}
+                              onClick={() => setActiveLaptopSlide(idx)}
+                            />
+                          ))}
+                        </div>
+                        <button
+                          type="button"
+                          className="mockup-arrow"
+                          aria-label="Next laptop screenshot"
+                          onClick={() => setActiveLaptopSlide((prev) => (prev + 1) % selectedProject.laptopScreens.length)}
+                        >
+                          ›
+                        </button>
                       </div>
                     )}
                   </div>
@@ -331,16 +332,34 @@ export default function Projects() {
                       </div>
                     </div>
                     {selectedProject.mobileScreens.length > 1 && (
-                      <div className="laptop-dots">
-                        {selectedProject.mobileScreens.map((_, idx) => (
-                          <button
-                            key={idx}
-                            type="button"
-                            aria-label={`View mobile screenshot ${idx + 1}`}
-                            className={`laptop-dot ${idx === activePhoneSlide ? 'active' : ''}`}
-                            onClick={() => setActivePhoneSlide(idx)}
-                          />
-                        ))}
+                      <div className="mockup-nav">
+                        <button
+                          type="button"
+                          className="mockup-arrow"
+                          aria-label="Previous mobile screenshot"
+                          onClick={() => setActivePhoneSlide((prev) => (prev - 1 + selectedProject.mobileScreens.length) % selectedProject.mobileScreens.length)}
+                        >
+                          ‹
+                        </button>
+                        <div className="laptop-dots">
+                          {selectedProject.mobileScreens.map((_, idx) => (
+                            <button
+                              key={idx}
+                              type="button"
+                              aria-label={`View mobile screenshot ${idx + 1}`}
+                              className={`laptop-dot ${idx === activePhoneSlide ? 'active' : ''}`}
+                              onClick={() => setActivePhoneSlide(idx)}
+                            />
+                          ))}
+                        </div>
+                        <button
+                          type="button"
+                          className="mockup-arrow"
+                          aria-label="Next mobile screenshot"
+                          onClick={() => setActivePhoneSlide((prev) => (prev + 1) % selectedProject.mobileScreens.length)}
+                        >
+                          ›
+                        </button>
                       </div>
                     )}
                   </div>

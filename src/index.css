@@ -344,6 +344,37 @@ section:first-of-type { border-top: none; }
 :root.dark .laptop-notch {
   background: #1a1a1a;
 }
+.mockup-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 14px;
+}
+.mockup-nav .laptop-dots {
+  margin-top: 0;
+}
+.mockup-arrow {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  font-size: 1.1rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+  padding: 0 0 2px 0;
+}
+.mockup-arrow:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
 .laptop-dots {
   display: flex;
   gap: 8px;

@@ -43,16 +43,34 @@ export default function CurrentlyBuilding() {
             </div>
           </div>
           {slides.length > 1 && (
-            <div className="laptop-dots">
-              {slides.map((_, idx) => (
-                <button
-                  key={idx}
-                  type="button"
-                  aria-label={`View screenshot ${idx + 1}`}
-                  className={`laptop-dot ${idx === activeSlide ? 'active' : ''}`}
-                  onClick={() => setActiveSlide(idx)}
-                />
-              ))}
+            <div className="mockup-nav">
+              <button
+                type="button"
+                className="mockup-arrow"
+                aria-label="Previous screenshot"
+                onClick={() => setActiveSlide((prev) => (prev - 1 + slides.length) % slides.length)}
+              >
+                ‹
+              </button>
+              <div className="laptop-dots">
+                {slides.map((_, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    aria-label={`View screenshot ${idx + 1}`}
+                    className={`laptop-dot ${idx === activeSlide ? 'active' : ''}`}
+                    onClick={() => setActiveSlide(idx)}
+                  />
+                ))}
+              </div>
+              <button
+                type="button"
+                className="mockup-arrow"
+                aria-label="Next screenshot"
+                onClick={() => setActiveSlide((prev) => (prev + 1) % slides.length)}
+              >
+                ›
+              </button>
             </div>
           )}
         </div>
