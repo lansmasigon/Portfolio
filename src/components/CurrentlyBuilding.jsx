@@ -1,10 +1,12 @@
 import { useState, useEffect } from 'react';
-import homeImg from '../assets/juanitos-home.jpg';
-import poolImg from '../assets/juanitos-pool.jpg';
+import logoImg from '../assets/juanitos-1.png';
+import heroImg from '../assets/juanitos-2.jpg';
+import bookingImg from '../assets/juanitos-3.png';
 
 const slides = [
-  { src: homeImg, alt: "Juanito's Resort — Home View" },
-  { src: poolImg, alt: "Juanito's Resort — Pool View" }
+  { src: logoImg, alt: "Juanito's Resort — Brand" },
+  { src: heroImg, alt: "Juanito's Resort — Landing Page" },
+  { src: bookingImg, alt: "Juanito's Resort — Booking Form" }
 ];
 
 export default function CurrentlyBuilding() {
